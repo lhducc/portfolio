@@ -1,48 +1,66 @@
-# The Art of Curiosity
+<p align="center">
+  <img src="docs/cover.png" width="100%" alt="lhducc — The Art of Curiosity. Curious by nature. Engineer by choice. A portrait of Le Hong Duc drawn in jade particles." />
+</p>
 
-Le Hong Duc’s interactive portfolio, built with React, Three.js and Vite.
+<p align="center">
+  <strong>Le Hong Duc</strong> &nbsp;·&nbsp; Software Engineering &amp; Creative Coding
+</p>
 
-Scroll through a particle portrait, a figure assembled from technology logos, and four projects. Each project has a distinct 3D shape that opens into a product preview.
+<p align="center">
+  <a href="#selected-work">Selected work</a> &nbsp;·&nbsp;
+  <a href="#behind-the-scenes">Behind the scenes</a> &nbsp;·&nbsp;
+  <a href="#run-locally">Run locally</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/lehongduc0401/">LinkedIn</a>
+</p>
+
+# What if a wave could turn into a face?
+
+That question is where my portfolio started. As you scroll, a wave of particles settles into my portrait. Keep scrolling and the portrait breaks into the logos of the tools I use.
+
+Pick a logo to read how I’ve used that tool. Some of those stories lead straight to the projects below.
+
+## Selected work
+
+I gave each project a shape. In the portfolio, the strands part to reveal a screenshot or a short demo. Here, each shape takes you to the source.
+
+| [![A knot](docs/cognia.jpg)](https://github.com/lhducc/cognia) | [![A voice waveform](docs/mimi.jpg)](https://github.com/lhducc/mimi-ai) | [![An open book](docs/edupath.jpg)](https://github.com/lhducc/edu-path-ai) | [![A continuous loop](docs/mmf.jpg)](https://github.com/lhducc/mental-model-first) |
+| :---: | :---: | :---: | :---: |
+| **[Cognia](https://github.com/lhducc/cognia)** | **[MiMi](https://github.com/lhducc/mimi-ai)** | **[EduPath](https://github.com/lhducc/edu-path-ai)** | **[Mental Model First](https://github.com/lhducc/mental-model-first)** |
+| Practice reasoning tests with Vietnamese explanations. | Order a drink or book movie tickets by voice. | Study with AI feedback and track class progress. | Explore a concept through examples and interactive visuals. |
+
+## Behind the scenes
+
+The trickiest part was getting the particles and logos to meet. Three.js draws the portrait in WebGL, while a separate canvas draws the logos. Both follow the same scroll position, so you can reverse the transition halfway through.
+
+- **Wave to portrait.** [silk.js](src/graphics/silk.js) loads the portrait coordinates from [origin.bin](src/assets/origin.bin). The vertex shader moves the nearest strands into place first, leaving a trail of finer particles.
+- **Portrait to figure.** [body.js](src/graphics/body.js) arranges the logos into a human silhouette. [organism.js](src/graphics/organism.js) pairs patches of the face with their destination logos and shares the timing between the two canvases.
+- **Figure to work.** [Work.jsx](src/components/Work.jsx) tracks the selected project and its preview. The shader reshapes the same strands into a knot, a waveform, a book or a loop.
+
+[main.jsx](src/main.jsx) connects the React sections to the scene and checks the system’s reduced motion preference.
 
 ## Run locally
 
-Use Node.js 22 and npm. From the repository root, run
+Use **Node.js 22** and **npm**. From the repository root, run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. No API keys or backend services are required.
+Open the URL Vite prints in the terminal. No API keys or backend services are required.
 
-## Production build
+<details>
+<summary><strong>Build and preview for production</strong></summary>
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Serve the contents of `dist/` at the root of a static site. The project previews use root-relative URLs.
+Deploy the contents of `dist/` at the root of a static site. Project media uses root-relative paths under `/projects/`.
 
-## Source layout
+</details>
 
-| Path | Contents |
-| --- | --- |
-| `src/main.jsx` | Page structure, navigation and scene lifecycle |
-| `src/components/` | Chapter headings, skills browser and project previews |
-| `src/graphics/` | Particle shaders, portrait transitions and logo placement |
-| `src/data/` | Skills, descriptions and related project links |
-| `src/assets/` | Bundled icons and precomputed portrait geometry |
-| `src/styles/` | Global styles and section layouts |
-| `public/projects/` | Project logos, screenshots and demo media |
+---
 
-## Selected projects
-
-- [Cognia](https://github.com/lhducc/cognia) helps candidates prepare for cognitive ability tests.
-- [MiMi](https://github.com/lhducc/mimi-ai) uses voice commands for everyday tasks.
-- [EduPath](https://github.com/lhducc/edu-path-ai) supports students and teachers with AI-assisted learning and assessments.
-- [Mental Model First](https://github.com/lhducc/mental-model-first) helps AI agents explain concepts with examples and interactive visuals.
-
-## Credits
-
-Typography uses Manrope and IBM Plex Mono via Fontsource. Icons come from React Icons, LobeHub and [Devicon](public/devicon-license.txt). Project logos and demo media come from the linked projects.
+Manrope and IBM Plex Mono via Fontsource · Icons from React Icons, LobeHub and [Devicon](public/devicon-license.txt) · Logos and demos from the featured projects
