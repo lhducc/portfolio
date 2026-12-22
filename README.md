@@ -23,10 +23,26 @@ Pick a logo to read how I’ve used that tool. Some of those stories lead straig
 
 I gave each project a shape. In the portfolio, the strands part to reveal a screenshot or a short demo. Here, each shape takes you to the source.
 
-| [![A knot](docs/cognia.jpg)](https://github.com/lhducc/cognia) | [![A voice waveform](docs/mimi.jpg)](https://github.com/lhducc/mimi-ai) | [![An open book](docs/edupath.jpg)](https://github.com/lhducc/edu-path-ai) | [![A continuous loop](docs/mmf.jpg)](https://github.com/lhducc/mental-model-first) |
-| :---: | :---: | :---: | :---: |
-| **[Cognia](https://github.com/lhducc/cognia)** | **[MiMi](https://github.com/lhducc/mimi-ai)** | **[EduPath](https://github.com/lhducc/edu-path-ai)** | **[Mental Model First](https://github.com/lhducc/mental-model-first)** |
-| Practice reasoning tests with Vietnamese explanations. | Order a drink or book movie tickets by voice. | Study with AI feedback and track class progress. | Explore a concept through examples and interactive visuals. |
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/cognia"><img src="docs/cognia.jpg" width="100%" alt="A knot" /></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/mimi-ai"><img src="docs/mimi.jpg" width="100%" alt="A voice waveform" /></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/edu-path-ai"><img src="docs/edupath.jpg" width="100%" alt="An open book" /></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/mental-model-first"><img src="docs/mmf.jpg" width="100%" alt="A continuous loop" /></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/cognia"><strong>Cognia</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/mimi-ai"><strong>MiMi</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/edu-path-ai"><strong>EduPath</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/lhducc/mental-model-first"><strong>Mental Model First</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">Train for logic tests with step-by-step help.</td>
+    <td align="center" width="25%">Order a drink or book a movie by voice.</td>
+    <td align="center" width="25%">Study with AI and track class goals.</td>
+    <td align="center" width="25%">Learn new ideas with hands-on demos.</td>
+  </tr>
+</table>
 
 ## Behind the scenes
 
