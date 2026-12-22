@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/cover.png" width="100%" alt="lhducc — The Art of Curiosity. Curious by nature. Engineer by choice. A portrait of Le Hong Duc drawn in jade particles." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/cover.png" />
+    <img src="docs/cover.gif" width="100%" alt="lhducc — The Art of Curiosity. Curious by nature. Engineer by choice. A wave of jade particles forms a portrait of Le Hong Duc." />
+  </picture>
 </p>
 
 <p align="center">
