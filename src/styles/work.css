@@ -248,8 +248,8 @@
 }
 .project-actions button {
   border-radius: 32px;
-  background: #dff2e8;
-  color: #092116;
+  background: color-mix(in srgb, var(--accent) 28%, white);
+  color: #10111b;
   padding: 13px 19px;
   gap: 8px;
 }
@@ -355,4 +355,38 @@
     margin-top: 12px;
     font-size: 20px;
   }
+}
+.stage[data-project='0'], #work[data-project='0'] #projects {
+  --accent: #b3aaff;
+}
+.stage[data-project='1'], #work[data-project='1'] #projects {
+  --accent: #ff92d7;
+}
+.stage[data-project='2'], #work[data-project='2'] #projects {
+  --accent: #67dcff;
+}
+.stage[data-project='3'], #work[data-project='3'] #projects {
+  --accent: #55ede5;
+}
+.stage[data-project]:not([data-project='']) .ambient {
+  color: var(--accent);
+  background: radial-gradient(
+    ellipse 56% 68% at 10% 36%,
+    color-mix(in srgb, currentColor 20%, transparent),
+    transparent
+  ), #06080e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-project] .ambient {
+    transition: opacity .85s ease, color .55s ease;
+  }
+}
+#projects {
+  --jade: var(--accent);
+}
+#projects .chapter, #projects .project-meta, #projects .built-with {
+  color: color-mix(in srgb, var(--accent) 53%, #f5f3e9);
+}
+#projects .chapter circle {
+  filter: drop-shadow(0 0 3px currentColor);
 }

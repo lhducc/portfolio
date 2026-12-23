@@ -17,6 +17,10 @@ uniform vec4 projectMix;
 uniform vec2 artCenter;
 uniform float artScale, artGain, careerMix, reveal;
 varying vec3 tint;
+vec2 bezier(vec2 p0, vec2 p1, vec2 p2, vec2 p3, float t){
+  vec2 mid=mix(p1,p2,t);
+  return mix(mix(mix(p0,p1,t),mid,t),mix(mid,mix(p2,p3,t),t),t);
+}
 void main(){
   float u=position.x, v=position.y, seed=position.z;
   float phase=time+progress*1.4;
@@ -44,14 +48,16 @@ void main(){
   tint=mix(jade,mint,smoothstep(.05,1.,v))*
        glow*(.135+wispy*.065+dust*.38);
   if(artScale>0.){
-    // A knot, a voice waveform, a book and a continuous loop share one set of strands.
+    // Cognia's four sectors have straight gutters and an open right side.
     float a=3.141593*u;
     float b=6.283185*seed+.5*time;
-    float tube=.058+.013*v;
-    float r=.295+.115*cos(3.*a)+tube*cos(b);
-    vec3 knot=vec3(r*cos(2.*a),r*sin(2.*a),.165*sin(3.*a)+tube*sin(b));
-    float angle=.45+.24*sin(time)+.45*pointer.y;
-    knot.yz=mat2(cos(angle),-sin(angle),sin(angle),cos(angle))*knot.yz;
+    float quadrant=floor(seed*4.);
+    vec2 side=vec2(2.*mod(quadrant,2.)-1.,2.*step(2.,quadrant)-1.);
+    float t=.5+.5*u;
+    float angle=t*(side.x>0.?1.125:1.5708);
+    float layer=.5+.5*v;
+    float r=sqrt(mix(.016,.134,layer))+.007*sin(4.*a+time*2.+v*6.)+.009*cos(b*12.);
+    vec3 cog=vec3(side*(.021+r*vec2(sin(angle),cos(angle))),.053*sin(b*12.+a));
     float amp=.36*sqrt(max(0.,1.-u*u));
     float voice=sin(13.*u+time*4.+v*2.)*.6+.35*sin(22.*u-time*3.);
     vec3 sound=vec3(.45*u,amp*(.62*voice+.46*v),.21*cos(a*2.+v*2.));
@@ -60,9 +66,30 @@ void main(){
     sheet=mix(sheet,step(.5,sheet),.97*step(.72,seed));
     vec3 book=vec3(.43*u*(1.-.24*page),.38*(sheet-.5)+.14-.10*abs(u)-.225*page*sin(1.85*abs(u)),.30*(sheet-.5));
     book.y+=.022*sin(time*2.+page*4.)*abs(u)+.065*sin(abs(u)*5.+3.)*abs(u);
-    vec3 loop=vec3(.42*cos(a),.18*sin(2.*a),.14*sin(a));
-    loop.xy+=vec2(.04*cos(a*3.+b),.065*sin(a*3.+b))*(.65+.35*v);
-    vec3 shape=knot*projectMix.x+sound*projectMix.y+book*projectMix.z+loop*projectMix.w;
+    // The gold leaf sits just above the right page.
+    if(seed>.97){
+      float fold=.048*v*sin(3.14159*t);
+      book=vec3(.23+.15*t+fold,-.26-.14*t+fold+.009*sin(time*2.),.04*v);
+    }
+    // Mental Model First: two crossing strokes, a rising tail and a four-point spark.
+    vec2 stroke;
+    if(seed<.33)
+      stroke=bezier(vec2(-.47,.02),vec2(-.36,-.52),vec2(.20,.40),vec2(.35,-.01),t);
+    else if(seed<.61)
+      stroke=bezier(vec2(-.41,.12),vec2(-.17,-.25),vec2(.23,.32),vec2(.35,-.01),t);
+    else if(seed<.82)
+      stroke=bezier(vec2(-.26,.15),vec2(-.35,.05),vec2(-.05,-.51),vec2(.12,.06),t);
+    else
+      stroke=bezier(vec2(-.21,.19),vec2(.02,.19),vec2(.27,-.10),vec2(.35,-.01),t);
+    float width=.008+.034*sin(3.14159*t);
+    stroke.y+=width*(v+.36*sin(3.*a+b*5.)+.32*sin(time*2.+a));
+    vec3 mark=vec3(stroke,.055*sin(b*5.+a));
+    if(seed>.95){
+      vec2 ray=vec2(cos(a),sin(a));
+      float reach=1./pow(abs(ray.x)+abs(ray.y),4.);
+      mark=vec3(vec2(.39,-.08)+(.084+.007*sin(time*3.))*ray*reach*sqrt(layer),0.);
+    }
+    vec3 shape=cog*projectMix.x+sound*projectMix.y+book*projectMix.z+mark*projectMix.w;
     shape.xy+=shape.z*pointer*.36;
     // Three filament bundles spiral from the skill figure into the selected project.
     float strand=floor(seed*3.);
@@ -82,12 +109,21 @@ void main(){
       shape.xy=mix(shape.xy,curtain,openT)+.18*sin(3.14159*openT)*direction;
       shape.z*=1.-openT;
     }
-    float noise=smoothstep(.93,1.,seed);
+    float noise=smoothstep(.93,1.,fract(seed*17.));
     shape.xy+=noise*.16*vec2(sin(u*563.+time),cos(seed*3728.-time));
     vec2 target=artCenter+shape.xy*artScale*vec2(1./aspect,1.)/(1.-.4*shape.z);
     gl_Position.xy=target*vec2(2.,-2.);
     float flash=pow(.5+.5*cos(6.*a-time*3.+v),6.);
-    tint=mix(vec3(.12,.8,.52),mint,.45+.45*cos(b+a))*
+    float shine=.45+.45*cos(b+a);
+    vec3 indigo=mix(vec3(.19,.13,1.),vec3(.51,.45,1.),.5+.24*side.x-.20*side.y);
+    indigo*=1.45+.55*cos(4.*a+v*5.-time*2.);
+    vec3 pink=mix(vec3(.52,.035,1.),vec3(1.,.12,.46),.5+.5*sin(a+v+time));
+    vec3 sky=mix(vec3(.02,.54,1.),vec3(.23,.93,1.),shine);
+    if(seed>.97) sky=vec3(1.,.61,.09);
+    vec3 silver=mix(vec3(.02,.81,.86),vec3(.91,.96,1.),smoothstep(.25,.70,seed));
+    if(seed>.82) silver=vec3(.01,.84,1.)*1.55;
+    vec3 ink=indigo*projectMix.x+pink*projectMix.y+sky*projectMix.z+silver*projectMix.w*.49;
+    tint=mix(ink,mix(vec3(.12,.8,.52),mint,shine),careerMix)*
       (.074+.05*flash+.045*noise)*max(.32,.94+2.3*shape.z)*artGain;
     tint*=mix(1.,(1.-smoothstep(.72,1.,abs(u)))*(.65+.6*step(1.5,strand)),careerMix);
     gl_PointSize=pixel*(1.48+.24*flash);
@@ -357,6 +393,10 @@ export function createSilk(canvas, paused) {
     const leavingPortrait = chapter.top > 0
     const contactTop = contact.getBoundingClientRect().top
     const projectTop = showcase.getBoundingClientRect().top
+    const theme = projectTop < innerHeight * 0.5 && contactTop > innerHeight * 0.5
+      ? work.dataset.project
+      : ''
+    if (stage.dataset.project !== theme) stage.dataset.project = theme
     const progressToContact = THREE.MathUtils.clamp(
       -projectTop / Math.max(1, contactTop - projectTop),
       0,
